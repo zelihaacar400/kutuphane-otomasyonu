@@ -1,14 +1,8 @@
 from django.contrib import admin
 from django.urls import path
-from django.http import HttpResponse
-
-def ana_sayfa(request):
-    return HttpResponse("""
-    <h1>Global Kütüphane</h1>
-    <p>Kütüphane otomasyon sistemi hazırlanıyor.</p>
-    """)
+from books.views import kitap_ara
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", ana_sayfa),
+    path("", kitap_ara, name="ana_sayfa"),
 ]
